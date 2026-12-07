@@ -58,6 +58,25 @@ npm run dev
 
 ---
 
+## 🔐 HW3 安全掃描 (Security Scan)
+
+針對本專案（`main` @ `cc89819`）進行安全檢查：使用 **Semgrep**（426 條規則）靜態分析、**npm audit** 相依套件掃描，並搭配人工程式碼審查。本次**只掃描、未修改程式碼**。
+
+![HW3 安全掃描結果資訊圖](lab-notes/HW3-scan-infographic.png)
+
+| 弱點 | 嚴重度 | 建議修補 |
+|---|---|---|
+| CWA API 金鑰寫死在程式碼（公開 repo） | 高 | 撤銷換新，只從環境變數讀取 |
+| 相依套件已知漏洞（next、postcss 等 4 筆） | 高 | `npm audit fix`，評估升級 Next.js 16 |
+| 沒有存取控管（無登入保護） | 中 | 加上登入驗證 middleware |
+| 地圖 HTML 未跳脫外部字串（XSS 風險） | 中・待確認 | 輸出前做 HTML 跳脫 |
+| 缺少輸入驗證、備援假資料標示為成功 | 中 | 驗證數值範圍，明確標示備援資料 |
+| `?refresh=true` 可無限觸發外部 API | 中 | 限制刷新頻率 |
+
+> 最嚴重的金鑰外洩是人工審查發現的，Semgrep 沒有告警：工具沒有告警，不代表沒有風險。
+
+---
+
 ## 📝 授權說明 (License)
 
 This project is open-source. Feel free to use and adapt it as needed.
